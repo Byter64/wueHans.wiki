@@ -18,6 +18,6 @@
 ### Other
 | Address    | Name             | Read/Write? | Description |
 |   :-       | :-               |  :-:        | :-          |
-| 0x????0100 | SWAP_BUFFERS     | W | Any write to this swaps the buffers | //This value needs to be reset by hardware the next cycle after it was set by the CPU
+| 0x????0100 | SWAP_BUFFERS     | W | Any write to this swaps the buffers |
 | 0x????0104 | V_SYNC           | R | The V-Sync signal of the video output |
 | 0x????0108 | IS_V_SYNCED      | W | If set to != 0, the buffer swap will wait until V-Synchronisation happens, if == 0, the swap will happen immediately |
