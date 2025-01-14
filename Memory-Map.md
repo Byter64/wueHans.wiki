@@ -1,5 +1,5 @@
 ## Memory (SDRAM)
-## Memory (SDCard)
+
 ## Graphic System
 ### GPU
 | Address    | Name             | Read/Write? | Description |
@@ -25,7 +25,6 @@
 | 0x????0108 | IS_V_SYNCED      | W | If set to != 0, the buffer swap will wait until V-Synchronisation happens, if == 0, the swap will happen immediately |
 
 ## Audio System
-## Other
-### Controller
-### Timer
-### TODO
+## Controller
+## Timer
+## Memory (SDCard)
