@@ -15,7 +15,7 @@
 | 0x????0020 | COMMAND_DRAW     | W | Commands the GPU to draw |
 | 0x????0024 | CLEAR_COLOR 	| W | Color to which every pixel will be set |
 | 0x????0028 | COMMAND_CLEAR    | W | Commands to the GPU to clear |
-| 0x????002C | IS_GPU_BUSY     	| R | If != 0 GPU will ignore any commands |
+| 0x????002C | IS_BUSY     	| R | If != 0 GPU will ignore any commands |
 
 ### Other
 | Address    | Name             | Read/Write? | Description |
