@@ -32,7 +32,7 @@ The graphic system consists of 2 framebuffers, 1 GPU, 1 HDMI_Out and 1 buffer co
 | gpu_CtrlDraw             | in | On rising edge, the GPU will start drawing the given excerpt of the given image onto the given screen position |
 | gpu_CtrlClearColor[15:0] | in | The color for a clear operation |
 | gpu_CtrlClear            | in | On rising edge, the GPU will start setting the whole screen to the given color |
-| gpu_CtrlBusy             | out| If high, the GPU is currently busy with drawing pixels and therefore not open to any now commands. Incoming commands during high will be ignored |
+| gpu_CtrlBusy             | out| If high, the GPU is currently busy with drawing pixels and therefore not open to any new commands. Incoming commands during high will be ignored |
 
 # Usage on the Ulx3s
 The clock and the GPDI_P ports can be directly connected to these pins on the FPGA. The graphic system will automatically instantiate a PLL to generate the pixel (37 MHz) and video transfer clock (185 MHz). The pixel clock is given as an output in case other modules need to be added into the same clock domain as the graphic system. The cpu clock is only connected to the buffer controller, which handles swapping the frame buffers. The buffer controller should use the same clock as the module that is connected to isVsynced and swapBuffers so that no clock domains are crossed.
