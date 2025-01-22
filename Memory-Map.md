@@ -28,7 +28,7 @@
 ## Timer
 ## Clock
 | Address    | Size | Name             | Read/Write? | Description |
-|   :-       |      | :-               |  :-:        | :-          |
+|   :-       |  :-   | :-               |  :-:        | :-          |
 | 0x????0000 |  8   | CLOCK            |       R     | A 64-bit system clock. Can be read with offset 0-4 to trade off precision to duration |
 | 0x????0008 |      | CLOCK_RATE       |       R     | The clock rate of the clock |
 ## Memory (SDCard)
