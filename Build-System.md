@@ -62,28 +62,28 @@ Create a new directory under HardwareDesign/ and place all Verilog/SytemVerilog 
 The hardware toplevel CMakeLists defines functions that then define all targets (simulation, synthesis, ...) for every design from those function parameters. In order to integrate your design into the system, you only need to define a CMakeLists.txt that calls the functions for the desired targets.
 
 Four different variables are required:
-+ **testbench**: SystemVerilog module name of the testbench
-+ **top**: SystemVerilog module name of the toplevel module for synthesis
++ **testbench**: The module name of the testbench
++ **top**: The module name of the toplevel module for synthesis
 + **sources_sim**: List of all SystemVerilog files required for simulation
 + **sources_synth**: LIst of all SystemVerilog files required for synthesis
 
-Taking a look at the file for the cmake_example shows how this file looks:
+The CMakeList for this example looks like this:
 
 ```cmake
-# Defining variables for simulation
+# Define variables for simulation
 set(testbench "regs_tb")
 list(APPEND sources_sim
   ${CMAKE_CURRENT_SOURCE_DIR}/regs.sv
   ${CMAKE_CURRENT_SOURCE_DIR}/regs_tb.sv
 )
 
-# Defining variables for synthesis
+# Define variables for synthesis
 set(top "regs")
 list(APPEND sources_synth
   ${CMAKE_CURRENT_SOURCE_DIR}/regs.sv
 )
 
-# Generating the targets
+# Generating the targets from the variables above
 add_simulation(${testbench}, "${sources_sim}")
 
 add_synthesis(${top}, "${sources_synth}")
@@ -92,14 +92,16 @@ add_bitstream(${top})
 add_flash(${top})
 add_upload(${top})
 ```
-one can observe that first all variables are defined and then all functions are called. If you want to add your own design, you can copy the function calls and just change the contents of the variables and lists in the beginning, the rest happens inside the functions.
+
+First, all variables are defined and then all functions are called. If you want to add your own design, you can copy the function calls and just change the contents of the variables and lists in the beginning, the rest happens inside the functions.
 
 __Note__: If you want to run multiple testbenches for the design, then you just have to call _add_simulation_ multiple times with the two parameters set accordingly.
 
 ### Making it known to the rest of the system
-You need to edit the HardwareDesign/CMakeLists.txt. At the end of the file, all subdirectories get included (more specifically: all CMakeLists that are found in those subdirectories).
+You need to edit the HardwareDesign/CMakeLists.txt. At the end of the file, all subdirectories get included:
 
 ```cmake
+# ...
 # Adding all subdirectories
 add_subdirectory(cmake_example)
 # ...
