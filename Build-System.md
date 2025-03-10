@@ -28,7 +28,7 @@ cmake_example/
 
 then the build process is performed with by
 ```sh
-ninja regs_tb_simulation # Simulation step with Icarus Verilog
+ninja regs_simulation # Simulation step with Icarus Verilog
 ninja regs_synthesis # Synthesis step with Yosys
 ninja regs_pr # Place & route with nextpnr
 ninja regs_bitstream # Generate bitstream with ecppack
@@ -44,7 +44,7 @@ gtkwave cmake_example/regs_tb.vcd
 
 __Note:__ The build system knows dependencies between the targets. If you want to flash the bitstream, but some source file has changed, then it will perform synthesis, p&r and bitstream generation on its own. Therefore, if you are not debugging something in the synthesis process, you only have to do
 ```sh
-ninja regs_tb_simulation # Simulating
+ninja regs_simulation # Simulating
 ninja regs_upload # Sending to the ULX3S
 ```
 most of the time, the build system does the rest on its own.
@@ -59,17 +59,21 @@ The cmake_example can be used as a starting point to integrate your designs into
 Create a new directory under HardwareDesign/ and place all Verilog/SytemVerilog files that your design needs there
 
 ### Writing the corresponding CMakeLists.txt
-The hardware toplevel CMakeLists defines functions that then define all targets (simulation, synthesis, ...) for every design from those function parameters. In order to integrate your design into the system, you only need to define a CMakeLists.txt that calls the functions for the desired targets.
+The hardware toplevel CMakeLists defines two functions that then define all targets (simulation, synthesis, ...) for every design from those function parameters. In order to integrate your design into the system, you only need to define a CMakeLists.txt that calls the functions for the desired targets.
 
-Four different variables are required:
+Five different variables are required:
++ **name**: The name for the project. This will be used to name the produced targets. It can be arbitrary, but must be unique for the entire repo
 + **testbench**: The module name of the testbench
 + **top**: The module name of the toplevel module for synthesis
 + **sources_sim**: List of all SystemVerilog files required for simulation
-+ **sources_synth**: LIst of all SystemVerilog files required for synthesis
++ **sources_synth**: List of all SystemVerilog files required for synthesis
 
 The CMakeList for this example looks like this:
 
 ```cmake
+# Define the name for the targets (must be unambiguous)
+set(name "regs")
+
 # Define variables for simulation
 set(testbench "regs_tb")
 list(APPEND sources_sim
@@ -83,19 +87,18 @@ list(APPEND sources_synth
   ${CMAKE_CURRENT_SOURCE_DIR}/regs.sv
 )
 
-# Generating the targets from the variables above
-add_simulation(${testbench}, "${sources_sim}")
-
-add_synthesis(${top}, "${sources_synth}")
-add_pr(${top})
-add_bitstream(${top})
-add_flash(${top})
-add_upload(${top})
+# Generate the targets from the variables
+add_simulation(${name}, ${testbench}, "${sources_sim}")
+add_synthesis(${name}, ${top}, "${sources_synth}")
 ```
 
 First, all variables are defined and then all functions are called. If you want to add your own design, you can copy the function calls and just change the contents of the variables and lists in the beginning, the rest happens inside the functions.
 
-__Note__: If you want to run multiple testbenches for the design, then you just have to call _add_simulation_ multiple times with the two parameters set accordingly.
+__Note__: If you want to run multiple testbenches for the design, then you just have to call _add_simulation_ multiple times with the two parameters set accordingly. However, be sure to reset the variable **sources_sim** by calling
+```cmake
+unset(sources_sim)
+```
+before defining your second testbench setup. The same applies to the synthesis.
 
 ### Making it known to the rest of the system
 You need to edit the HardwareDesign/CMakeLists.txt. At the end of the file, all subdirectories get included:
@@ -105,6 +108,12 @@ You need to edit the HardwareDesign/CMakeLists.txt. At the end of the file, all 
 # Adding all subdirectories
 add_subdirectory(cmake_example)
 # ...
+```
+
+## Overview of all targets
+You can get a list of all targets by running
+```sh
+ninja help
 ```
 
 # Software
