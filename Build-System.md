@@ -1,5 +1,15 @@
 # General
-CMake is used as the build system generator for the hardware and software stacks. Ninja is used as the build tool itself. To build the project, you first have to invoke CMake once to generate the build files. Start with running the following in the root directory (called Hans2 by default):
+
+CMake is used as the build system generator for the hardware and software stacks. Ninja is used as the build tool itself. To build the project, you first have to invoke CMake once to generate the build files. 
+
+Typical use cases include:
+1. Simulating a design and inspecting the waveform
+2. Performing the synthesis with Yosys
+3. Executing Place & Route with nextpnr
+4. Generating the bitstream with ecppack
+5. Sending the bitstream to the ULX3S
+
+Start with running the following in the root directory (called Hans2 by default):
 
 ```sh
 mkdir build && cd build
@@ -10,13 +20,6 @@ cmake -G Ninja ..
 The entire simulation and synthesis toolchain is bundled in the [oss-cad-suite](https://github.com/YosysHQ/oss-cad-suite-build).
 
 ## Usage
-A typical use case of the build system will be
-1. Simulating a design and inspecting the waveform
-2. Performing the synthesis with Yosys
-3. Executing Place & Route with nextpnr
-4. Generating the bitstream with ecppack
-5. Sending the bitstream to the ULX3S
-
 Considering the following directory structure:
 ```sh
 cmake_example/
@@ -26,7 +29,7 @@ cmake_example/
 └── ulx3s.lpf
 ```
 
-then the build process is performed with by
+then the build process is performed with by calling any of the following in the build directory
 ```sh
 ninja regs_simulation # Simulation step with Icarus Verilog
 ninja regs_synthesis # Synthesis step with Yosys
@@ -49,7 +52,7 @@ ninja regs_upload # Sending to the ULX3S
 ```
 most of the time, the build system does the rest on its own.
 
-## Extending the system with own designs
+## Extending the System With Own Designs
 The cmake_example can be used as a starting point to integrate your designs into the system. Generally speaking, you only need to do three things:
 1. Ideally, place all your source files in a subdirectory
 2. Write a CMakeLists.txt that describes the design 
