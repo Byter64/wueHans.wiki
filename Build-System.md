@@ -29,7 +29,7 @@ cmake_example/
 └── ulx3s.lpf
 ```
 
-then the build process is performed with by calling any of the following in the build directory
+then the build process is performed by calling any of the following in the build directory:
 ```sh
 ninja regs_simulation # Simulation step with Icarus Verilog
 ninja regs_synthesis # Synthesis step with Yosys
@@ -39,7 +39,7 @@ ninja regs_upload # Send the bitstream to the ULX3S
 ninja regs_flash # Send the bitstream to the ULX3S (Flash memory)
 ```
 
-You can find all build artifacts in the cmake_example subdirectory in the build directory. So assuming you are in the build directory, you can inspect the waveform using gtkwave with
+Each of these will generate the target appropriate to the target name. You can find all build artifacts in the cmake_example subdirectory in the build directory. So assuming you are in the build directory, you can inspect the waveform using gtkwave with
 
 ```sh
 gtkwave cmake_example/regs_tb.vcd
