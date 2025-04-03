@@ -69,7 +69,7 @@ typedef enum logic[3:0] {
 ```
 
 
-# Analog Specefication
+# Analog Specification
 The FPGA emits the audio via an I²S interface to a PCM5102A-board, which converts the digital signal to an analog one. The analog signal is given to a PAM8403-Board that amplifies the analog signal. The amplifiers stereo output is routed through a dual channel potentiometer for volume control and connected to two 8 Ω, 0.5 W, 18 mm loudspeakers.
 
 
