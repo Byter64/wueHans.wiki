@@ -6,5 +6,5 @@
 | 0x02000200 | 2<sup>8</sup>| Controller  	|
 | 0x02000300 | 2<sup>8</sup>| Counter   	| 
 | 0x02010000 | 2<sup>15</sup>| Bootloader | 
-| 0x80000000 | Until end    | SD-Card        	|
+| 0x80000000 | 2<sup>31</sup>    | SD-Card        	|
 
