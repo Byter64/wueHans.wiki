@@ -52,7 +52,7 @@ This directory contains files that are wueHans specific but are needed by every 
 # Adding Code to the Project
 If you already know cmake, you can skip this section.
 
-A target is a file, that is built by clang. The template let's clang generate exactly one target by default, that is your executable software. In order to add a new .c/.cpp to this target, you need to edit code/CMakeLists.txt. Open the file and add your new file under the "# Add your .cpp files here" comment.
+A target is a file, that is built by clang. The template lets clang generate exactly one target by default, that is your executable software. In order to add a new .c/.cpp to this target, you need to edit code/CMakeLists.txt. Open the file and add your new file under the "# Add your .cpp files here" comment.
 
 # Building the Project
 If you want to build the projectv open a command line and execute the following:
