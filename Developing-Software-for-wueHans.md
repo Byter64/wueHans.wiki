@@ -60,4 +60,4 @@ If you want to build the projectv open a command line and execute the following:
 cd blaaa/Hans2SoftwareTemplate/build
 ninja
 ```
-If you have not changed anything in CMake, this should build the project and result in an executable file called build/code/game.elf.
+If you have only added new source files in CMake, this should build the project and result in an executable file called build/code/game.elf.
