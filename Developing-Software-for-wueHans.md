@@ -9,7 +9,7 @@ You need:
 
 ## Download Clang
 #### Windows
-The clang binaries for windows can be downloaded from this shady google drive link (size ca. 7 GB): [https://drive.google.com/file/d/1f136QhEjiOVqIvz3E0IVTMM5NRc88Kyc/view?usp=drivesdk](https://drive.google.com/file/d/1f136QhEjiOVqIvz3E0IVTMM5NRc88Kyc/view?usp=drivesdk). Unpack the zip file and add clangBinaries\Release\bin to your path. You should now be able to execute the following in your command line:
+The clang binaries for windows can be downloaded from this shady google drive link (size ca. 7 GB): [https://drive.google.com/file/d/1f136QhEjiOVqIvz3E0IVTMM5NRc88Kyc/view?usp=drivesdk](https://drive.google.com/file/d/1f136QhEjiOVqIvz3E0IVTMM5NRc88Kyc/view?usp=drivesdk). Just kidding, this is *my* shady google drive so you should be save. Anyway, Unpack the zip file and add clangBinaries\Release\bin to your path. You should now be able to execute the following in your command line:
 
 ```bash
 clang
