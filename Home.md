@@ -1,3 +1,40 @@
-Welcome to the Hans2 wiki!
+# Welcome to the wueHans wiki!
 
 This time the documentation is actually in English!!!
+
+# Overview
+
+wueHans is an fpga-based, (as far as possible) open-source video game console made by three students from Würzburg, Germany. This wiki contains information about the project in general. The project itself spans 4 sub-projects (each its own repo): 
+- [wueHans repo](https://github.com/Byter64/Hans2) contains the hardware design, bootloader, a demo game, and this and that
+- [Hall repo](https://github.com/Byter64/Hall) contains the Hardware abstraction layer, written in C++
+- [Halib repo](https://github.com/Byter64/Halib) contains a game code library and a Hall implementation for Windows/Linux/Mac, based on Raylib
+- [Software Template repo](https://github.com/Byter64/Hans2SoftwareTemplate) contains a ready-to-use software template to develop software for wueHans. It contains Hall and Halib and hides the oddities, that bare-metal software development bring with it
+
+# wueHans Specs
+## CPU
+- VexRiscv32imf
+- 4 kB Instruction Cache
+- 4 kB Data Cache
+
+## Graphics
+- Resolution: 200x400 pixels
+- 16-Bit colours (R5G5B5A1)
+- spritebased
+- Supports: colour tables, mirroring, integer/fraction-based scaling
+
+## Audio
+- Sample rate: 32 kHz
+- Bitdepth: 16 Bit
+- Stereo and Mono
+- 4 to 8 channels (depending on the amount of stereo channels you want to have)
+
+## Memory
+- 32 kB fast RAM (SRAM)
+- 32 MB normal RAM (SDRAM)
+- up to 2 GB SD-Card
+
+## Miscellaneous
+- Input: 2 SNES Controller (theoretically, the controller module can be replaced by anything else, but we decided to use some oldscool controllers)
+- Automatic loading of a .elf file on startup from the SD-Card
+- fat file system support
+- Everything clocked at 50 MHz
