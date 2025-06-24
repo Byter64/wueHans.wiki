@@ -14,31 +14,34 @@ If you want to jump straight into software development, have a look at: [https:/
 
 The various pages of the systems give you a general overview of how the different systems of wueHans works, in case you want to dive deeper :)
 
-# wueHans Specs
-## CPU
+## Architecture
+/* das hier noch ausfüllen */
+
+## wueHans Specs
+### CPU
 - VexRiscv
 - ISA: RISCV32imf
 - 4 kB Instruction Cache
 - 4 kB Data Cache
 
-## Graphics
+### Graphics
 - Resolution: 200x400 pixels
 - 16-Bit colours (R5G5B5A1)
 - spritebased
 - Supports: colour tables, mirroring, integer/fraction-based scaling
 
-## Audio
+### Audio
 - Sample rate: 32 kHz
 - Bitdepth: 16 Bit
 - Stereo and Mono
 - 4 to 8 channels (depending on the amount of stereo channels you want to have)
 
-## Memory
+### Memory
 - 32 kB fast RAM (SRAM)
 - 32 MB normal RAM (SDRAM)
 - up to 2 GB SD-Card
 
-## Miscellaneous
+### Miscellaneous
 - Input: 2 SNES Controller (theoretically, the controller module can be replaced by anything else, but we decided to use some oldscool controllers)
 - Automatic loading of a .elf file on startup from the SD-Card
 - fat file system support
