@@ -12,7 +12,8 @@ wueHans is an fpga-based, (as far as possible) open-source video game console ma
 
 # wueHans Specs
 ## CPU
-- VexRiscv32imf
+- VexRiscv
+- ISA: RISCV32imf
 - 4 kB Instruction Cache
 - 4 kB Data Cache
 
