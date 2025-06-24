@@ -10,6 +10,10 @@ wueHans is an fpga-based, (as far as possible) open-source video game console ma
 - [Halib repo](https://github.com/Byter64/Halib) contains a game code library and a Hall implementation for Windows/Linux/Mac, based on Raylib
 - [Software Template repo](https://github.com/Byter64/Hans2SoftwareTemplate) contains a ready-to-use software template to develop software for wueHans. It contains Hall and Halib and hides the oddities, that bare-metal software development bring with it
 
+If you want to jump straight into software development, have a look at: [https://github.com/Byter64/Hans2/wiki/Developing-Software-for-wueHans](https://github.com/Byter64/Hans2/wiki/Developing-Software-for-wueHans)
+
+The various pages of the systems give you a general overview of how the different systems of wueHans works, in case you want to dive deeper :)
+
 # wueHans Specs
 ## CPU
 - VexRiscv
