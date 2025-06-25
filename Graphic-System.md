@@ -39,4 +39,4 @@ wueHans supports sprite-based graphics. The graphicsystem only supports the colo
 
 # Draw
 
-# Colour Table
+# Colour Tables
