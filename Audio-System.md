@@ -4,18 +4,26 @@ wueHans supports stereo and mono audio, but is limited to a sample rate of 32 kH
 The CPU communicates through the memory map with the audiosystem, while the audiosystem will autonomously read the needed audiodata for each channel from memory. (See: [Memory-Map](https://github.com/Byter64/Hans2/wiki/Memory-Map))
 
 ## Registers
-The registers of the audiosystem must be written to by the CPU. This can be done by simply writing to the address: audiosystem base address + register offset.
+The registers of the audiosystem must be written to by the CPU. This can be done by simply writing to an address: audiosystem base address + register offset.
 
 There are 2 types of registers:
 - Local: These exist per channel
 - Global: These exist only once
-The register channel_select takes a special role in here, because it selects the channels, to which the giv
+The register channel_select takes a special role in here, because it selects the channels, to which the given data is written. If channel 2 and 4 e.g. are selected, and the (local!) volume register is written to, only the volume for channel 2 and 4 will be changed, while the volume for the other channels stay untouched.
 
-The register "channel_select" takes a special role, because this register determines to which channels the other 
 
-| Register Name| Offset | Description |
-| :-   | :-:      | :-           |
-| IDLE | in | A 25 MHz clock. A 37 MHz clock (pixelclock) and a 185 MHz will be derived by a pll from this for the video output |
+| Register Name| Offset | Type | Description |
+| :-   | :-:     | :- | :-           |
+| IDLE | 0  | Global | At this address, nothing will happen |
+| IDLE | 0  | Global | At this address, nothing will happen |
+| IDLE | 0  | Global | At this address, nothing will happen |
+| IDLE | 0  | Global | At this address, nothing will happen |
+| IDLE | 0  | Global | At this address, nothing will happen |
+| IDLE | 0  | Global | At this address, nothing will happen |
+| IDLE | 0  | Global | At this address, nothing will happen |
+| IDLE | 0  | Global | At this address, nothing will happen |
+| IDLE | 0  | Global | At this address, nothing will happen |
+| IDLE | 0  | Global | At this address, nothing will happen |
 
 
 ```Systemverilog
