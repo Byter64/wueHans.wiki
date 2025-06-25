@@ -15,7 +15,12 @@ If you want to jump straight into software development, have a look at: [https:/
 The various pages of the systems give you a general overview of how the different systems of wueHans works, in case you want to dive deeper :)
 
 ## Architecture
-/* das hier noch ausfüllen */
+![wueHans11_06](https://github.com/user-attachments/assets/5cf2bf53-6547-41bf-ba8c-bd232c331a11)
+
+## Startup Sequence
+On power-on, the FPGA is initialised with the digital logic. During this step the fast RAM (BRAM) is initialised with the bootloader program. The system then goes in reset state for 256 cycles. After that, the CPU starts executing the bootloader code. The bootloader looks for a *.elf file in the top level directory on the FAT-formatted SD-Card (ExFAT is by the bootloader). If a *.elf was found, it will be loaded into the RAM. After loading, control is given to this loaded program.
+
+> 💡 **_Good To Know_**: The fast RAM can freely be used by programs, as the bootloader is restored on every start-up.
 
 ## wueHans Specs
 ### CPU
