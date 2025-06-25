@@ -1,4 +1,5 @@
 # General
+This page describes the build system that is used for  developing the digital logic. If you are looking for the software build system, look here: [https://github.com/Byter64/Hans2/wiki/Developing-Software-for-wueHans](https://github.com/Byter64/Hans2/wiki/Developing-Software-for-wueHans)
 
 CMake is used as the build system generator for the hardware and software stacks. Ninja is used as the build tool itself. To build the project, you first have to invoke CMake once to generate the build files. 
 
