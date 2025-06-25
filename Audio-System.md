@@ -31,29 +31,5 @@ The register channel_select takes a special role in here, because it selects the
 | CHANNEL_SELECT | 52 | Local  | A bit mask, that selects which channels are affected by local register writes. bit 0 refers to channel 0, bit 7 to channel 7 |
 
 > 💡 **_Good To Know_**: SAMPLECOUNT is always calcaluted by: time in seconds * 32000 Hz
+
 > 💡 **_Good To Know_**: If a channel does not loop and reached SAMPLECOUNT, it will automatically pause itself
-
-```Systemverilog
-typedef enum logic[3:0] {
-    IDLE                = 0,
-    SET_STARTADDRESS    = 1,
-    SET_SAMPLECOUNT     = 2,
-    SET_LOOPSTART       = 3,
-    SET_LOOPEND         = 4,
-    SET_CURRENTPOSITION = 5,
-    SET_LASTSAMPLE      = 6,
-    SET_VOLUME          = 7,
-    SET_ISLOOPING       = 8,
-    SET_ISPLAYING       = 9,
-    SET_ISMONO          = 10,
-    SET_ISRIGHT          = 11
-} ChannelSettings;
-```
-
-# Analog Specification
-The FPGA emits the audio via an I²S interface to a PCM5102A-board, which converts the digital signal to an analog one. The analog signal is given to a PAM8403-Board that amplifies the analog signal. The amplifiers stereo output is routed through a dual channel potentiometer for volume control and connected to two 8 Ω, 0.5 W, 18 mm loudspeakers.
-
-
-## Top-Level Schematic
-Taken from the kicad schematics:
-![Main-Audiosystem](https://github.com/user-attachments/assets/d857a250-ebce-452f-a806-11f66c870360)
