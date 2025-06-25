@@ -12,19 +12,26 @@ There are 2 types of registers:
 The register channel_select takes a special role in here, because it selects the channels, to which the given data is written. If channel 2 and 4 e.g. are selected, and the (local!) volume register is written to, only the volume for channel 2 and 4 will be changed, while the volume for the other channels stay untouched.
 
 
+
 | Register Name| Offset | Type | Description |
 | :-   | :-:     | :- | :-           |
-| IDLE | 0  | Global | At this address, nothing will happen |
-| IDLE | 0  | Global | At this address, nothing will happen |
-| IDLE | 0  | Global | At this address, nothing will happen |
-| IDLE | 0  | Global | At this address, nothing will happen |
-| IDLE | 0  | Global | At this address, nothing will happen |
-| IDLE | 0  | Global | At this address, nothing will happen |
-| IDLE | 0  | Global | At this address, nothing will happen |
-| IDLE | 0  | Global | At this address, nothing will happen |
-| IDLE | 0  | Global | At this address, nothing will happen |
-| IDLE | 0  | Global | At this address, nothing will happen |
+| IDLE           | 0  | Global | At this address, nothing will happen |
+| STARTADDRESS   | 4  | Local  | The address of the first sample of the audio data, that this channel plays |
+| SAMPLECOUNT    | 8  | Local  | The number of samples (PER CHANNEL!)  |
+| LOOPSTART      | 12 | Local  | The sample index, to which the channel will jump after it reached LOOPEND |
+| LOOPEND        | 16 | Local  | The sample index, after which the channel will jump to LOOPSTART |
+| CURRENTPOSITION| 20 | Local  | The sample index of the sample that is currently omitted by the channel |
+| LASTSAMPLE     | 24 | Local  | The dry sample that is currently omitted by the channel |
+| VOLUME         | 28 | Local  | The volume of the channel |
+| ISLOOPING      | 32 | Local  | If true, the channel will jump to LOOPSTART after it reached LOOPEND |
+| ISPLAYING      | 36 | Local  | If true, the channel's output is added to the final mix and the channel moves to the next sample each 32 kHz |
+| ISMONO         | 40 | Local  | If true, this channel plays a mono audio Else it is part of a stereo pair |
+| ISRIGHT        | 44 | Local  | If true, it is the right channel of the stereo pair. Else it is the left channel |
+| GLOBAL_VOLUME  | 48 | Local  | The volume of the final mix. This is applied, after the channel volumes|
+| CHANNEL_SELECT | 52 | Local  | A bit mask, that selects which channels are affected by local register writes. bit 0 refers to channel 0, bit 7 to channel 7 |
 
+> 💡 **_Good To Know_**: SAMPLECOUNT is always calcaluted by: time in seconds * 32000 Hz
+> 💡 **_Good To Know_**: If a channel does not loop and reached SAMPLECOUNT, it will automatically pause itself
 
 ```Systemverilog
 typedef enum logic[3:0] {
