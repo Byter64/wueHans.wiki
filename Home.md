@@ -28,6 +28,11 @@ cmake -G Ninja ..
 ```
 ### Compile Bootloader
 You need the bootloader in order to synthesize the hardware design. To compile the bootloader you need clang with the riscv32 bare metal backend.
+The compilation of the bootloader is done with the following commands:
+```sh
+cd build
+ninja Bootloader2.elf
+```
 
 ## Startup Sequence
 On power-on, the FPGA is initialised with the digital logic. During this step the fast RAM (BRAM) is initialised with the bootloader program. The system then goes in reset state for 256 cycles. After that, the CPU starts executing the bootloader code. The bootloader looks for a *.elf file in the top level directory on the FAT-formatted SD-Card (ExFAT is by the bootloader). If a *.elf was found, it will be loaded into the RAM. After loading, control is given to this loaded program.
