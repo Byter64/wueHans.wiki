@@ -19,6 +19,16 @@ The pages of the systems give you a general overview of how the different system
 ## Architecture
 ![wueHans11_06](https://github.com/user-attachments/assets/5cf2bf53-6547-41bf-ba8c-bd232c331a11)
 
+## Building The Hardwaredesign of wueHans
+### Setup
+After you cloned the repo, setup the [build system](https://github.com/Byter64/Hans2/wiki/Hardware-Build-System):
+```sh
+mkdir build && cd build
+cmake -G Ninja ..
+```
+### Compile Bootloader
+You need the bootloader in order to synthesize the hardware design. To compile the bootloader you need clang with the riscv32 bare metal backend.
+
 ## Startup Sequence
 On power-on, the FPGA is initialised with the digital logic. During this step the fast RAM (BRAM) is initialised with the bootloader program. The system then goes in reset state for 256 cycles. After that, the CPU starts executing the bootloader code. The bootloader looks for a *.elf file in the top level directory on the FAT-formatted SD-Card (ExFAT is by the bootloader). If a *.elf was found, it will be loaded into the RAM. After loading, control is given to this loaded program.
 
