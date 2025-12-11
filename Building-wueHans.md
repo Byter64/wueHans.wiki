@@ -26,11 +26,8 @@ ninja prot8_flash     #Same as upload, but also writes the bitstream into the fl
 In order to upload the design, you need an [ulx3s](https://ulx3s.github.io/) (which has an ecp5 FPGA) as this is the board wueHans was designed for. Connect usb1 of the ulx3s to your pc with a data transmitting usb-micro cable. Then execute "ninja prot8_upload" and the bitstream is being uploaded within roughly 55 seconds.
 
 # Building wueHans for the IHP's SG13CMOS process
-## Librelane
-It is highly recommended to use a UNIX based operating system. If you are on windows, you should use the windows subsystem linux (wsl). Follow the [official guide](https://librelane.readthedocs.io/en/latest/installation/index.html) on how to setup LibreLane
-## Verilator
-Follow the official [installation guide](https://verilator.org/guide/latest/install.html).
-For Ubuntu:
-```sh
-sudo apt-get install verilator
-```
+It is highly recommended to use a UNIX based operating system. If you are on windows, you should use the windows subsystem linux (wsl)
+## Required tools:
+- [Librelane](https://librelane.readthedocs.io/en/latest/installation/index.html)
+- [Verilator](https://verilator.org/guide/latest/install.html)
+- [OSS-CAD-Suite](https://github.com/YosysHQ/oss-cad-suite-build)
