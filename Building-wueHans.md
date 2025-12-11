@@ -28,4 +28,9 @@ In order to upload the design, you need an [ulx3s](https://ulx3s.github.io/) (wh
 # Building wueHans for the IHP's SG13CMOS process
 ## Librelane
 It is highly recommended to use a UNIX based operating system. If you are on windows, you should use the windows subsystem linux (wsl). Follow the [official guide](https://librelane.readthedocs.io/en/latest/installation/index.html) on how to setup LibreLane
-## 
+## Verilator
+Follow the official [installation guide](https://verilator.org/guide/latest/install.html).
+For Ubuntu:
+```sh
+sudo apt-get install verilator
+```
