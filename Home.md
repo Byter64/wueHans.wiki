@@ -14,8 +14,6 @@ If you want to build wueHAns, go here: [Build wueHans wiki page](https://github.
 
 If you want to jump straight into software development, go to the lastly mentioned repo: [https://github.com/Byter64/Hans2/wiki/Developing-Software-for-wueHans](https://github.com/Byter64/Hans2/wiki/Developing-Software-for-wueHans)
 
-You can also check out [Hans-RPG](https://github.com/Byter64/Hans-RPG). It is a game, that I am currently developing for wueHans.
-
 The pages of the systems give you a general overview of how the different systems of wueHans works, in case you want to dive deeper :)
 
 ## Architecture
