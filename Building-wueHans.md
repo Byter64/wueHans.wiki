@@ -1,4 +1,4 @@
-## Building The Hardwaredesign of wueHans for the ECP5 FPGA
+# Building The Hardwaredesign of wueHans for the ECP5 FPGA
 ### Setup
 After you cloned the repo, setup the [build system](https://github.com/Byter64/Hans2/wiki/Hardware-Build-System):
 ```sh
