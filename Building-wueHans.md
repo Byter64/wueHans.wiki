@@ -1,6 +1,6 @@
-# Building The Hardwaredesign of wueHans for the ECP5 FPGA
+# Building wueHans for the ulx3s Board
 ### Setup
-After you cloned the repo, setup the [build system](https://github.com/Byter64/Hans2/wiki/Hardware-Build-System):
+After you cloned the wueHans repo ("Hans2"), setup the [build system](https://github.com/Byter64/Hans2/wiki/Hardware-Build-System):
 ```sh
 mkdir build && cd build
 cmake -G Ninja ..
@@ -24,3 +24,8 @@ ninja prot8_upload    #Synthesises, p&r'es, creates bitstream, and uploads prot8
 ninja prot8_flash     #Same as upload, but also writes the bitstream into the flash memory. This makes prot8 the default design on the fpga, until you flash the FPGA with another design
 ```
 In order to upload the design, you need an [ulx3s](https://ulx3s.github.io/) (which has an ecp5 FPGA) as this is the board wueHans was designed for. Connect usb1 of the ulx3s to your pc with a data transmitting usb-micro cable. Then execute "ninja prot8_upload" and the bitstream is being uploaded within roughly 55 seconds.
+
+# Building wueHans for the IHP's SG13CMOS process
+## Librelane
+It is highly recommended to use a UNIX based operating system. If you are on windows, you should use the windows subsystem linux (wsl). Follow the [official guide](https://librelane.readthedocs.io/en/latest/installation/index.html) on how to setup LibreLane
+## 
