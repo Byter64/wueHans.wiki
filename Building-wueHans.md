@@ -16,7 +16,7 @@ ninja Bootloader2.elf
 Yes, we know this is stupid, but we really could not get relative paths in cmake to work in time for Windows and Linux. You need to set the paths in the following files and lines, where v0X is the name of the prototype you want to synthesise (most likely v08_with_APU):
 - HardwareDesign/Prototypes/v0X/AXILiteMemory.sv - Line 40
 - HardwareDesign/Graphicsystem/Framebuffer.v - Line 19
-### Synthesise
+### Synthesize
 Now it is time to synthesise the hardware design. For this you will need the [OSS-CAD Suite](https://github.com/YosysHQ/oss-cad-suite-build). Open the OSS-CAD Suite environment/shell and go into the build directory of wueHans. If you want to build v08_with_APU use one of the following commands:
 ```sh
 ninja prot8_synthesis #Synthesises prot8 only
