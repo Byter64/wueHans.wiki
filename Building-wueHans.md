@@ -34,7 +34,9 @@ It is highly recommended to use a UNIX based operating system. If you are on win
 - Self built yosys (see below)
 - IHP-Open-PDK
   - ngspice
-  - [openvaf](https://openvaf.semimod.de/docs/getting-started/installation/) (is this necessary?)
+- [openvaf](https://openvaf.semimod.de/docs/getting-started/installation/)
+- https://gitlab.com/dmt-development/ihp_sg13g2_compact_models (I need to do this step still)
+
 ### Yosys with Pyosys
 You need to build yosys with pyosys. Follow method 1 from the official [documentation](https://yosyshq.readthedocs.io/projects/yosys/en/latest/using_yosys/pyosys.html). You can build yosys with this flag by following the [install instructions](https://github.com/YosysHQ/yosys/tree/v0.60) of yosys and building with "make ENABLE_PYOSYS=1" instead of just "make".
 After you built yosys successfully, move this built binary into the oss-cad-suite/bin directory, thereby replacing the oss-cad-suites version of yosys.
