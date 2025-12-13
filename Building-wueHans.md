@@ -32,6 +32,8 @@ It is highly recommended to use a UNIX based operating system. If you are on win
 - [Verilator](https://verilator.org/guide/latest/install.html)
 - [OSS-CAD-Suite](https://github.com/YosysHQ/oss-cad-suite-build)
 - Self built yosys (see below)
+- IHP-Open-PDK
+  - ngspice
 ### Yosys with Pyosys
 You need to build yosys with pyosys. Follow method 1 from the official [documentation](https://yosyshq.readthedocs.io/projects/yosys/en/latest/using_yosys/pyosys.html). You can build yosys with this flag by following the [install instructions](https://github.com/YosysHQ/yosys/tree/v0.60) of yosys and building with "make ENABLE_PYOSYS=1" instead of just "make".
 After you built yosys successfully, move this built binary into the oss-cad-suite/bin directory, thereby replacing the oss-cad-suites version of yosys.
