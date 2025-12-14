@@ -27,16 +27,5 @@ In order to upload the design, you need an [ulx3s](https://ulx3s.github.io/) (wh
 
 # (WIP) Building wueHans for the IHP's SG13CMOS process
 It is highly recommended to use a UNIX based operating system. If you are on windows, you should use the windows subsystem linux (wsl). Follow the NIX based installation
-## Required tools:
-- [Librelane](https://librelane.readthedocs.io/en/latest/installation/index.html)
-- [Verilator](https://verilator.org/guide/latest/install.html)
-- [OSS-CAD-Suite](https://github.com/YosysHQ/oss-cad-suite-build)
-- Self built yosys (see below)
-- [IHP-Open-PDK](https://ihp-open-pdk-docs.readthedocs.io/en/latest/install.html)
-  - ngspice
-- [openvaf](https://openvaf.semimod.de/docs/getting-started/installation/)
-- Go to ["ihp-sg13g2/libs.tech/verilog-a"](https://github.com/IHP-GmbH/IHP-Open-PDK/tree/dev/ihp-sg13g2/libs.tech/verilog-a) in the IHP repository and run ``` ./openvaf-compile-va.sh ``` in this directory
-
-### Yosys with Pyosys
-You need to build yosys with pyosys. Follow method 1 from the official [documentation](https://yosyshq.readthedocs.io/projects/yosys/en/latest/using_yosys/pyosys.html). You can build yosys with this flag by following the [install instructions](https://github.com/YosysHQ/yosys/tree/v0.60) of yosys and building with "make ENABLE_PYOSYS=1" instead of just "make".
-After you built yosys successfully, move this built binary into the oss-cad-suite/bin directory, thereby replacing the oss-cad-suites version of yosys.
+## Install The IHP Librelane template
+https://github.com/IHP-GmbH/ihp-sg13g2-librelane-template
