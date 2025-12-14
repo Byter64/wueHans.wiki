@@ -32,7 +32,7 @@ It is highly recommended to use a UNIX based operating system. If you are on win
 - [Verilator](https://verilator.org/guide/latest/install.html)
 - [OSS-CAD-Suite](https://github.com/YosysHQ/oss-cad-suite-build)
 - Self built yosys (see below)
-- IHP-Open-PDK
+- [IHP-Open-PDK](https://ihp-open-pdk-docs.readthedocs.io/en/latest/install.html)
   - ngspice
 - [openvaf](https://openvaf.semimod.de/docs/getting-started/installation/)
 - Go to ["ihp-sg13g2/libs.tech/verilog-a"](https://github.com/IHP-GmbH/IHP-Open-PDK/tree/dev/ihp-sg13g2/libs.tech/verilog-a) in the IHP repository and run ``` ./openvaf-compile-va.sh ``` in this directory
