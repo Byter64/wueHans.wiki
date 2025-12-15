@@ -28,4 +28,5 @@ In order to upload the design, you need an [ulx3s](https://ulx3s.github.io/) (wh
 # (WIP) Building wueHans for the IHP's SG13CMOS process
 It is highly recommended to use a UNIX based operating system. If you are on windows, you should use the windows subsystem linux (wsl). Follow the NIX based installation
 ## The IHP Librelane template
+Install [Nix](https://nixos.org/download/)
 Clone the [ihp librelcane template](https://github.com/IHP-GmbH/ihp-sg13g2-librelane-template) and follow the readme.
