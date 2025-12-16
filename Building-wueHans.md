@@ -35,5 +35,5 @@ wsl --install Ubuntu
 ```
 Now, restart your PC and open Ubuntu afterwards. Follow the next steps in the ubuntu terminal
 ## The IHP Librelane template
-1. Install [Nix](https://librelane.readthedocs.io/en/latest/installation/nix_installation/installation_win.html).
+1. Install [Nix](https://librelane.readthedocs.io/en/latest/installation/nix_installation/installation_win.html#installing-nix).
 1. Clone the [ihp librelcane template](https://github.com/IHP-GmbH/ihp-sg13g2-librelane-template) and follow the readme.
