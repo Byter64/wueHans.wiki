@@ -33,7 +33,7 @@ It is highly recommended to use a UNIX based operating system. If you are on win
 winget install -e --id Microsoft.WSL
 wsl --install Ubuntu
 ```
-Now open Ubuntu and follow the next steps in the ubuntu terminal
+Now, restart your PC and open Ubuntu afterwards. Follow the next steps in the ubuntu terminal
 ## The IHP Librelane template
 1. Install [Nix](https://librelane.readthedocs.io/en/latest/installation/nix_installation/installation_win.html).
 1. Clone the [ihp librelcane template](https://github.com/IHP-GmbH/ihp-sg13g2-librelane-template) and follow the readme.
