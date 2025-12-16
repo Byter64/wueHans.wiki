@@ -31,7 +31,7 @@ It is highly recommended to use a UNIX based operating system. If you are on win
 ## Install WSL (Windows only)
  ```sh
 winget install -e --id Microsoft.WSL
-winget install -e --id Canonical.Ubuntu
+wsl --install Ubuntu
 ```
 Now open Ubuntu and follow the next steps in the ubuntu terminal
 ## The IHP Librelane template
