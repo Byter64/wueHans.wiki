@@ -24,6 +24,13 @@ This page is mainly a cheatsheet for myself to have the important information ab
 Floorplanning defines the layout and organization of I/O pads, macros, power/ground structures and more on the chip. The goal is to minimise wiring congestion, optimise placement and ensure efficient power distribution.
 
 13. [OpenROAD.FLoorplan](https://librelane.readthedocs.io/en/latest/reference/step_config_vars.html#step-openroad-floorplan)
+14. [Odb.CheckMacroAntennaProperties](https://librelane.readthedocs.io/en/latest/reference/step_config_vars.html#step-odb-checkmacroantennaproperties)
+
+## Placement
+15. [Odb.SetPowerConnections](https://librelane.readthedocs.io/en/latest/reference/step_config_vars.html#step-odb-setpowerconnections)
+16. [Odb.ManualMacroPlacement](https://librelane.readthedocs.io/en/latest/reference/step_config_vars.html#step-odb-manualmacroplacement)
+
+## 
 
 # Config File
 ## Example
