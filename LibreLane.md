@@ -1,5 +1,30 @@
 This page is mainly a cheatsheet for myself to have the important information about librelane, IHP's PDK and other related stuff all in one place.
 
+# Classic Flow
+## Linting
+1. [Verilator.Lint](https://librelane.readthedocs.io/en/latest/reference/step_config_vars.html#step-verilator-lint)
+2. [Checker.LintTimingCunstructs](https://librelane.readthedocs.io/en/latest/reference/step_config_vars.html#step-checker-linttimingconstructs)
+3. [Checker.LintErrors](https://librelane.readthedocs.io/en/latest/reference/step_config_vars.html#step-checker-linterrors)
+4. [Checker.LintWarnings
+](https://librelane.readthedocs.io/en/latest/reference/step_config_vars.html#step-checker-lintwarnings)
+
+## Synthesis
+5. [Yosys.JsonHeader](https://librelane.readthedocs.io/en/latest/reference/step_config_vars.html#step-yosys-jsonheader)
+6. [Yosys.Synthesis](https://librelane.readthedocs.io/en/latest/reference/step_config_vars.html#step-yosys-synthesis)
+7. [Checker.YosysUnmappedCells](https://librelane.readthedocs.io/en/latest/reference/step_config_vars.html#step-checker-yosysunmappedcells)
+8. [Checker.YosysSynthChecks](https://librelane.readthedocs.io/en/latest/reference/step_config_vars.html#step-checker-yosyssynthchecks)
+9. [Checker.NetlistAssignStatements](https://librelane.readthedocs.io/en/latest/reference/step_config_vars.html#step-checker-netlistassignstatements)
+
+## Static Timing Analysis (STA)
+10. [OpenROAD.CheckSDCFiles](https://librelane.readthedocs.io/en/latest/reference/step_config_vars.html#step-openroad-checksdcfiles)
+11. [OpenROAD.CheckMacroInstances](https://librelane.readthedocs.io/en/latest/reference/step_config_vars.html#step-openroad-checkmacroinstances)
+12. [OpenROAD.STAPrePNR](https://librelane.readthedocs.io/en/latest/reference/step_config_vars.html#step-openroad-staprepnr)
+
+## Floorplanning
+Floorplanning defines the layout and organization of I/O pads, macros, power/ground structures and more on the chip. The goal is to minimise wiring congestion, optimise placement and ensure efficient power distribution.
+
+13. [OpenROAD.FLoorplan](https://librelane.readthedocs.io/en/latest/reference/step_config_vars.html#step-openroad-floorplan)
+
 # Config File
 ## Example
 ```json
