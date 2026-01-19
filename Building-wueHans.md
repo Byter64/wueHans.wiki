@@ -29,8 +29,11 @@ In order to upload the design, you need an [ulx3s](https://ulx3s.github.io/) (wh
 It is highly recommended to use a UNIX based operating system. If you are on windows, you should use the windows subsystem linux (wsl). Follow the NIX based installation
 
 ## Install WSL (Windows only)
- ```sh
+```sh
 winget install -e --id Microsoft.WSL
+```
+Restart your PC
+```sh
 wsl --install Ubuntu
 ```
 Now, restart your PC and open Ubuntu afterwards. Follow the next steps in the ubuntu terminal
