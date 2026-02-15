@@ -12,10 +12,6 @@ The compilation of the bootloader is done with the following commands:
 cd build # Go into the build directory of wueHans
 ninja Bootloader.elf
 ```
-### Set Absolute Paths
-Yes, we know this is stupid, but we really could not get relative paths in cmake to work in time for Windows and Linux. You need to set the paths in the following files and lines:
-- HardwareDesign/Memory/AXILiteMemory.sv - Line 40
-- HardwareDesign/Graphicsystem/Framebuffer.v - Line 19
 ### Synthesize
 Now it is time to synthesise the hardware design. For this you will need the [OSS-CAD Suite](https://github.com/YosysHQ/oss-cad-suite-build). Open the OSS-CAD Suite environment/shell and go into the build directory of wueHans. If you want to build the full wueHans use one of the following commands:
 ```sh
