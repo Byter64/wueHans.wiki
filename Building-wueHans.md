@@ -13,7 +13,7 @@ cd build # Go into the build directory of wueHans
 ninja Bootloader.elf
 ```
 ### Set Absolute Paths
-Yes, we know this is stupid, but we really could not get relative paths in cmake to work in time for Windows and Linux. You need to set the paths in the following files and lines, where v0X is the name of the prototype you want to synthesise (most likely v08_with_APU):
+Yes, we know this is stupid, but we really could not get relative paths in cmake to work in time for Windows and Linux. You need to set the paths in the following files and lines:
 - HardwareDesign/Memory/AXILiteMemory.sv - Line 40
 - HardwareDesign/Graphicsystem/Framebuffer.v - Line 19
 ### Synthesize
