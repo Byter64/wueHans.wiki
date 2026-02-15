@@ -12,10 +12,10 @@ wueHans supports sprite-based graphics. The graphicsystem only supports the colo
 
 | Register Name| Offset | Read/Write | Description |
 | :-             | :-:          | :-: |   :-        |
-| IMAGE_START              | 0  | R/W | The address of the first pixel of the image |
-| IMAGE_X                  | 4  | R/W | The x offset of the excerpt |
-| IMAGE_Y                  | 8  | R/W | The y offset of the excerpt  |
-| IMAGE_WIDTH              | 12 | R/W | The width of the image |
+| IMAGE_START              | 0  | R/W | The address of the first pixel of the image in memory |
+| IMAGE_X                  | 4  | R/W | The x offset of the excerpt in pixels |
+| IMAGE_Y                  | 8  | R/W | The y offset of the excerpt in pixels |
+| IMAGE_WIDTH              | 12 | R/W | The width of the image in pixels |
 | IMAGE_SCALE_X            | 16 | R/W | The scale in x direction. Negative values represent fractions. e.g.: -5 <=> 1/5 |
 | IMAGE_SCALE_Y            | 20 | R/W | The scale in y direction. Negative values represent fractions. e.g.: -5 <=> 1/5 |
 | IMAGE_FLIP_X             | 24 | R/W | If true, the image is flipped in x direction |
@@ -36,12 +36,23 @@ wueHans supports sprite-based graphics. The graphicsystem only supports the colo
 | GPU_COMMAND_SWAP_BUFFERS | 84 | R/W | If set, the two framebuffers will be swapped |
 
 # Drawing
-## Default Drawing Operation
-The GPU mainly works as a memory copy unit with graphic specific extensions. It draws (i.e. copies) a rectangular excerpt from a given image in memory, into the framebuffer (see images below). In addition to this basic concept, the GPU can also draw the excerpt scaled ( IMAGE_SCALE_X, IMAGE_SCALE_Y) and flipped ( IMAGE_FLIP_X, IMAGE_FLIP_Y). As scaling happens without any resampling, the image can only be upscaled in integers and downscaled in fractions of integers in the form 1/x.
+## Concepts
+The GPU mainly works as a memory copy unit with graphic specific extensions. It draws (i.e. copies) a rectangular excerpt from a given image in memory, into the framebuffer (see images below). After all needed registers are set for drawing, COMMAND_DRAW needs to be set to a value != 0 (Note that COMMAND_DRAW does not need to be set to 0 before issueing a second draw call. The hardware does that automatically). The GPU will start executing the draw call and IS_BUSY == 1 until the GPU finished the draw call. While drawing, the GPU ignores new draw calls. Changing the registers while the GPU is processing a draw call creates **undefined behaviour**. 
+
+The graphic system has two framebuffers. One is always sent to the monitor, while the other is always written to by the GPU. When all draw calls for one frame are finished, these buffers need to be swapped by setting COMMAND_SWAP_BUFFERS to a value != 0 (Note that COMMAND_DRAW does not need to be set to 0 before issueing a second draw call. The hardware does that automatically). This tells the graphic system, that on the next vsync, the framebuffers will be swapped, so that the newly drawn frame will be shown.
+
+
+## Drawing sprites (default)
+
 <img width="865" height="517" alt="grafik" src="https://github.com/user-attachments/assets/02bca9f7-4682-47d4-8c1b-1af1bee5a9f3" />
 <img width="622" height="422" alt="grafik" src="https://github.com/user-attachments/assets/7b255be4-2039-4d8b-b6ab-6e4ed5011856" />
+
+In addition to the basic registers concept, the GPU can also draw the excerpt scaled (IMAGE_SCALE_X, IMAGE_SCALE_Y) and flipped (IMAGE_FLIP_X, IMAGE_FLIP_Y). As scaling happens without any resampling, the image can only be upscaled in integers and downscaled in fractions of integers in the form 1/x.
+
+
+
 ## Colour Tables
-The GPU supports directly writing the image data into the framebuffer ("default operation"), as well as using colour tables. In this case, the colour values in the image are reinterpreted as a pointer into the colour table memory. The colour table memory has 2048 addresses with its base address shown in the [memory map](https://github.com/Byter64/Hans2/wiki/Memory-Map). Each entry contains one 16-Bit colour. These entries can be edited directly with the CPU. If COLOUR_TABLE_TYPE is set to one of the colour table modes other then NONE, the GPU will make an extra step in the rendering process in order to fetch the colour from the colour table memory. The bit depth determines the number of colour table entries, that can be accessed. COLOUR_TABLE_OFFSET is an offset, that the GPU adds onto the image data, when accessing the colour table memory. This way, different colour tables can be stored in the colour table memory, while using smaller BIT_x modes for the images.
+The GPU supports directly writing the image data into the framebuffer (default), as well as using colour tables. In this case, the colour values in the image are reinterpreted as a pointer into the colour table memory. The colour table memory has 2048 addresses with its base address shown in the [memory map](https://github.com/Byter64/Hans2/wiki/Memory-Map). Each entry contains one 16-Bit colour. These entries can be edited directly with the CPU. If COLOUR_TABLE_TYPE is set to one of the colour table modes other then NONE, the GPU will make an extra step in the rendering process in order to fetch the colour from the colour table memory. The bit depth of the image determines the number of colour table entries, that can be accessed. COLOUR_TABLE_OFFSET is an offset, that the GPU adds onto the image data, when accessing the colour table memory. This way, different colour tables can be stored in the colour table memory, while using smaller BIT_x modes for the images.
 
 | COLOUR_TABLE_TYPE | Value | Description |
 | :-: | :- | :- |
