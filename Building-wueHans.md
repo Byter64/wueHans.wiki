@@ -17,13 +17,13 @@ Yes, we know this is stupid, but we really could not get relative paths in cmake
 - HardwareDesign/Memory/AXILiteMemory.sv - Line 40
 - HardwareDesign/Graphicsystem/Framebuffer.v - Line 19
 ### Synthesize
-Now it is time to synthesise the hardware design. For this you will need the [OSS-CAD Suite](https://github.com/YosysHQ/oss-cad-suite-build). Open the OSS-CAD Suite environment/shell and go into the build directory of wueHans. If you want to build v08_with_APU use one of the following commands:
+Now it is time to synthesise the hardware design. For this you will need the [OSS-CAD Suite](https://github.com/YosysHQ/oss-cad-suite-build). Open the OSS-CAD Suite environment/shell and go into the build directory of wueHans. If you want to build the full wueHans use one of the following commands:
 ```sh
-ninja prot8_synthesis #Synthesises prot8 only
-ninja prot8_upload    #Synthesises, p&r'es, creates bitstream, and uploads prot8 to a connected ecp5
-ninja prot8_flash     #Same as upload, but also writes the bitstream into the flash memory. This makes prot8 the default design on the fpga, until you flash the FPGA with another design
+ninja wueHans_synthesis #Synthesises wueHans only
+ninja wueHans_upload    #Synthesises, p&r'es, creates bitstream, and uploads wueHans to a connected ecp5
+ninja wueHans_flash     #Same as upload, but also writes the bitstream into the flash memory. This makes prot8 the default design on the fpga, until you flash the FPGA with another design
 ```
-In order to upload the design, you need an [ulx3s](https://ulx3s.github.io/) (which has an ecp5 FPGA) as this is the board wueHans was designed for. Connect usb1 of the ulx3s to your pc with a data transmitting usb-micro cable. Then execute "ninja prot8_upload" and the bitstream is being uploaded within roughly 55 seconds.
+In order to upload the design, you need an [ulx3s](https://ulx3s.github.io/) (which has an ecp5 FPGA) as this is the board wueHans was designed for. Connect usb1 of the ulx3s to your pc with a data transmitting usb-micro cable. Then execute "ninja wueHans_upload" and the bitstream is being uploaded within roughly 55 seconds.
 
 # (WIP) Building wueHans for the IHP's SG13CMOS process
 It is highly recommended to use a UNIX based operating system. If you are on windows, you should use the windows subsystem linux (wsl). Follow the NIX based installation
