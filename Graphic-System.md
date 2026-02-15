@@ -79,3 +79,8 @@ Different shapes are currently not supported and DRAW_SHAPE is ignored. The only
 | :-: | :- | :- |
 | RECTANGLE |  0 | The drawn shape is a rectangle |
 | LINE      |  1 | The drawn shape is a line (not implemented) |
+
+# Further References
+If you are still unsure, how to work with the graphic system, you can have a look at the following files:
+- [Video.h](https://github.com/Byter64/Hall/blob/main/include/Hall/Video.h) and [Video.cpp](https://github.com/Byter64/Hall/blob/main/source/wueHans/Video.cpp): C++ code that exposes the GPU registers to code
+- [GraphicSystem.sv](https://github.com/Byter64/Hans2/blob/main/HardwareDesign/Graphicsystem/GraphicSystem.sv) and [GPU.sv](https://github.com/Byter64/Hans2/blob/main/HardwareDesign/Graphicsystem/GPU.sv): The hardware source files for the graphic system and the GPU
