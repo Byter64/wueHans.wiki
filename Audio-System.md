@@ -27,8 +27,8 @@ The register channel_select takes a special role in here, because it selects the
 | ISPLAYING      | 36 | Local  | If true, the channel's output is added to the final mix and the channel moves to the next sample each 32 kHz |
 | ISMONO         | 40 | Local  | If true, this channel plays a mono audio Else it is part of a stereo pair |
 | ISRIGHT        | 44 | Local  | If true, it is the right channel of the stereo pair. Else it is the left channel |
-| GLOBAL_VOLUME  | 48 | Local  | The volume of the final mix. This is applied, after the channel volumes|
-| CHANNEL_SELECT | 52 | Local  | A bit mask, that selects which channels are affected by local register writes. bit 0 refers to channel 0, bit 7 to channel 7 |
+| GLOBAL_VOLUME  | 48 | Global | The volume of the final mix. This is applied, after the channel volumes|
+| CHANNEL_SELECT | 52 | Global | A bit mask, that selects which channels are affected by local register writes. bit 0 refers to channel 0, bit 7 to channel 7 |
 
 > 💡 **_Good To Know_**: SAMPLECOUNT is always calcaluted by: time in seconds * 32000 Hz
 
