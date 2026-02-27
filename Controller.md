@@ -1,9 +1,26 @@
 # General
-We reused the controller from the original SNES. wueHans has 2 SNES controllers connected. 
+We reused the controllers from the original SNES. wueHans has 2 SNES controllers connected. Reading the corresponding memory register of a controller yields a bitstring, where each bit stands for one button state (see Button Order). 1 means the button is held down, 0 means the button is not held down.
 
-# Controller Protocol
-See this webpage, how the SNES controller communicate with wueHans: https://gamefaqs.gamespot.com/snes/916396-super-nintendo/faqs/5395 
+## Registers
 
-# Eletrical Integration
-The SNES Controller operate on 5.0 V, whereas the ulx3s operates on 3.3 V. As such we built a voltage level shifter, so that the ulx3s and the SNES Controller can communicate with each other. The following schematic shows the level shifter for one SNES controller.
-<img width="1920" alt="controllerConnection_schematic" src="https://github.com/user-attachments/assets/2902d6d3-80fd-4ec5-aa19-3de293cf15e2" />
+| Register Name| Offset | Read/Write | Description |
+| :-             | :-:          | :-: |   :-        |
+| CONTROLLER_0  | 0  | R | The button states of the first controller |
+| CONTROLLER_1  | 2  | R | The button states of the second controller |
+
+## Button Order
+
+| Button | Bit index|
+| :-        | :-:  |
+| B | 0  |
+| Y | 1  |
+| Select  | 2  |
+| Start | 3  |
+| Up | 4  |
+| Down | 5  |
+| Left | 6  |
+| Right | 7  |
+| A | 8  |
+| X | 9  |
+| L | 10  |
+| R | 11  |
