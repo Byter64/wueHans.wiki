@@ -20,7 +20,7 @@ The pages of the systems give you a general overview of how the different system
 ![wueHans11_06](https://github.com/user-attachments/assets/5cf2bf53-6547-41bf-ba8c-bd232c331a11)
 
 ## Startup Sequence
-On power-on, the FPGA is initialised with the digital logic. During this step the fast RAM (BRAM) is initialised with the bootloader program. The system then goes in reset state for 256 cycles. After that, the CPU starts executing the bootloader code. The bootloader looks for a *.elf file in the top level directory on the FAT-formatted SD-Card (ExFAT is by the bootloader). If a *.elf was found, it will be loaded into the RAM. Note, that the behaviour when multiple .elf files are in the top level directory, is undefined. After loading, full control is given to this loaded program. All peripherals are usable at this point, however the bootloader might have left artefacts (like data in the framebuffer). These artefacts are of no relevance and can be overwritten.
+On power-on, the FPGA is initialised with the digital logic. During this step the fast RAM (BRAM) is initialised with the bootloader program. The system then goes in reset state for 256 cycles. After that, the CPU starts executing the bootloader code. The bootloader looks for a *.elf file in the top level directory on the FAT-formatted SD-Card (ExFAT is by the bootloader). If a *.elf was found, it will be loaded into the RAM. Note, that the behaviour when multiple .elf files are in the top level directory, is undefined. After loading, full control is given to this loaded program. All peripherals are ready to use at this point.
 
 > 💡 **_Good To Know_**: The fast RAM can freely be used by programs, as the bootloader is restored on every start-up.
 
