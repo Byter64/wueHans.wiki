@@ -5,14 +5,16 @@ This time the documentation is actually in English!!!
 # Overview
 
 wueHans is an fpga-based, (as far as possible) open-source video game console made by three students from Würzburg, Germany. This wiki contains information about the project in general. The project itself spans 4 sub-projects (each its own repo): 
-- [wueHans repo](https://github.com/Byter64/Hans2) contains the hardware design, bootloader, and some other artifacts
-- [Hall repo](https://github.com/Byter64/Hall) contains the Hardware abstraction layer, written in C++
-- [Halib repo](https://github.com/Byter64/Halib) builds upon Hall and contains a game code library and a Hall implementation for Windows/Linux/Mac, based on Raylib
-- [Software Template repo](https://github.com/Byter64/Hans2SoftwareTemplate) contains a ready-to-use software template to develop software for wueHans. It contains Hall and Halib and hides the oddities, that bare-metal software development brings with it
+1. [Software Template](https://github.com/Byter64/Hans2SoftwareTemplate) contains a ready-to-use software template to develop software for wueHans. It builds on Halib and hides the oddities, that bare-metal software development brings with it
+1. [Halib](https://github.com/Byter64/Halib) is a framework for making games that builds on Hall
+1. [Hall](https://github.com/Byter64/Hall) is the Hardware abstraction layer, written in C++
+1. [wueHans](https://github.com/Byter64/Hans2) contains the hardware design, bootloader, and some other artifacts
 
-If you want to build wueHAns, go here: [Build wueHans wiki page](https://github.com/Byter64/Hans2/wiki/Building-wueHans)
+> ⚠️ **_Warning_**: Halib has big design issues. It works 100%, but it is rather limiting
 
-If you want to jump straight into software development, go to the lastly mentioned repo: [https://github.com/Byter64/Hans2/wiki/Developing-Software-for-wueHans](https://github.com/Byter64/Hans2/wiki/Developing-Software-for-wueHans)
+If you want to build wueHans, go here: [Build wueHans wiki page](https://github.com/Byter64/Hans2/wiki/Building-wueHans)
+
+If you want to jump straight into software development, go to the [Software Template](https://github.com/Byter64/Hans2SoftwareTemplate). It has a minimal working example.
 
 The pages of the systems give you a general overview of how the different systems of wueHans works, in case you want to dive deeper :)
 
