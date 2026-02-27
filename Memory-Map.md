@@ -1,12 +1,11 @@
-| Address    | Size | Name          	|
-|   :-       | :-   | :-              	|
-| 0x00000000 | 2<sup>25</sup>    | SDRAM |
-| 0x02000000 | 2<sup>8</sup>    | Graphicsystem|
-| 0x02000100 | 2<sup>8</sup>| Audiosystem|
-| 0x02000200 | 2<sup>8</sup>| Controller  	|
-| 0x02000300 | 2<sup>8</sup>| Counter   	| 
-| 0x02000400 | 2<sup>10</sup>| Configuration Memory| 
-| 0x02002000 | 2<sup>12</sup>| Colour Table | 
-| 0x02010000 | 2<sup>15</sup>| Bootloader/Fast RAM | 
-| 0x80000000 | 2<sup>31</sup>    | SD-Card        	|
-
+| Start    | End          |  Name          	|    Size  in Bytes    |
+|   :-       | :-         |  :-          	|       :-             |
+| 0x00000000 | 0x01FFFFFF |  SDRAM |                2<sup>25</sup>     |
+| 0x02000000 | 0x020000FF |  Graphicsystem|         2<sup>8</sup>      |
+| 0x02000100 | 0x020001FF |  Audiosystem|           2<sup>8</sup>      |
+| 0x02000200 | 0x020002FF |  Controller     |       2<sup>8</sup>      |
+| 0x02000300 | 0x020003FF |  Counter   	|           2<sup>8</sup>      |
+| 0x02000400 | 0x020007FF |  Configuration Memory|  2<sup>10</sup>     |
+| 0x02002000 | 0x02002FFF |  Colour Table |         2<sup>12</sup>     |
+| 0x02010000 | 0x02017FFF |  Bootloader/Fast RAM |  2<sup>15</sup>     |
+| 0x80000000 | 0xFFFFFFFF |  SD-Card        	|   2<sup>31</sup>     |
