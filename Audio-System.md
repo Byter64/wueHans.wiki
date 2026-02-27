@@ -1,7 +1,7 @@
 # General
 wueHans supports stereo and mono audio, but is limited to a sample rate of 32 kHz and i bitdepth of 16 Bit. It has 8 independent mono channels, which can freely be paired to form stereo pairs. In addition to a global volume parameter, each channel also has its own volume parameter. Lastly, wueHans has an analog volume knob.
 
-The CPU communicates through the memory map with the audiosystem, while the audiosystem will autonomously read the needed audiodata for each channel from memory. (See: [Memory-Map](https://github.com/Byter64/Hans2/wiki/Memory-Map))
+The CPU communicates through the memory map with the audiosystem, while the audiosystem will autonomously read the needed audiodata for each channel from memory. (See: [Memory-Map](https://github.com/Byter64/Hans2/wiki/Memory#memory-map)
 
 ## Registers
 The registers of the audiosystem must be written to by the CPU. This can be done by simply writing to an address: audiosystem base address + register offset.
