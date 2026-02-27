@@ -30,6 +30,7 @@ On power-on, the FPGA is initialised with the digital logic. During this step th
 - ISA: RISCV32imf
 - 4 kB Instruction Cache
 - 4 kB Data Cache
+- 1 core
 
 ### Graphics
 - Resolution: 200x400 pixels
