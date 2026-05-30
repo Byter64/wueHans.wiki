@@ -42,7 +42,7 @@ The GPU mainly works as a memory copy unit with graphic specific extensions. It 
 The graphic system has two framebuffers. One is always sent to the monitor, while the other is always written to by the GPU. When all draw calls for one frame are finished, these buffers need to be swapped by setting COMMAND_SWAP_BUFFERS to a value != 0 (Note that COMMAND_DRAW does not need to be set to 0 before issueing a second draw call. The hardware does that automatically). This tells the graphic system, that on the next vsync, the framebuffers will be swapped, so that the newly drawn frame will be shown.
 
 ## Scale
-Scale is not applied to the offset of the excerpt within the image. Scale is only applied to the excerpt itself.
+Scale is neither applied to the offset of the excerpt within the image nor to the width and height of the excerpt. Scale is only applied to the excerpt itself.
 
 ## Drawing sprites (default)
 
